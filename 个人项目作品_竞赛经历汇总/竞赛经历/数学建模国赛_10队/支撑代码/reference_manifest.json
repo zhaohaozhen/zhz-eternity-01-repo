@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "workbooks": {
+    "result1.xlsx": {
+      "original_sha256": "b1767cfbe461be073ce87ab5ef120bd998784a1879e5052f1226afd1f385aee0",
+      "sheets": [
+        {
+          "name": "温度",
+          "key": "result1_sheet0",
+          "shape": [
+            1802,
+            22
+          ],
+          "text_cells": [
+            [
+              0,
+              0,
+              "时间\\到药材中心的距离"
+            ]
+          ]
+        },
+        {
+          "name": "水分浓度",
+          "key": "result1_sheet1",
+          "shape": [
+            1802,
+            22
+          ],
+          "text_cells": [
+            [
+              0,
+              0,
+              "时间\\到药材中心的距离"
+            ]
+          ]
+        }
+      ]
+    },
+    "result2.xlsx": {
+      "original_sha256": "39e19704b57d6009784cbdb428bbf39f0da7da22ea8aa907614b2931253a8e90",
+      "sheets": [
+        {
+          "name": "温度",
+          "key": "result2_sheet0",
+          "shape": [
+            10802,
+            22
+          ],
+          "text_cells": [
+            [
+              0,
+              0,
+              "时间\\到药材中心的距离"
+            ]
+          ]
+        },
+        {
+          "name": "水分浓度",
+          "key": "result2_sheet1",
+          "shape": [
+            10802,
+            22
+          ],
+          "text_cells": [
+            [
+              0,
+              0,
+              "时间\\到药材中心的距离"
+            ]
+          ]
+        }
+      ]
+    },
+    "result3.xlsx": {
+      "original_sha256": "58a873d09847088ec1d7ab1712e8bb799dad8d238b43b1ef2959c53872e969cb",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "key": "result3_sheet0",
+          "shape": [
+            3433,
+            22
+          ],
+          "text_cells": [
+            [
+              0,
+              0,
+              "时间\\到药材中心的距离"
+            ]
+          ]
+        }
+      ]
+    },
+    "result4.xlsx": {
+      "original_sha256": "1dd690da311750f8a74e92e4382ff55be2158ad4591a36e57cd5c7dbdbc607f6",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "key": "result4_sheet0",
+          "shape": [
+            3052,
+            24
+          ],
+          "text_cells": [
+            [
+              0,
+              0,
+              "时间\\到药材中心的距离"
+            ],
+            [
+              0,
+              22,
+              "药材表面"
+            ],
+            [
+              0,
+              23,
+              "药材半径/cm"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "raw_sources": {
+    "Q1_1s.npz": {
+      "sha256": "336bd6ee4194284b5f8a190c6e5de7c47e099737aa8c106f6fe1610dd4f79d8c",
+      "samples_selected": 1801
+    },
+    "Q2_first3h_1s.npz": {
+      "sha256": "77a9beab8846cbce1be65221d946f133f71c4510c39f4a7cfd21257dec13ab49",
+      "samples_selected": 10801
+    },
+    "Q3_60s.npz": {
+      "sha256": "d498421c485ce83473de7699adf8243a663fc4764fb5dbcfd32af63998965765",
+      "samples_selected": 3432
+    },
+    "Q4_60s.npz": {
+      "sha256": "15010ba26268a79d7dd377e2b7ad4bdd5874f0ae592ea308e7cc39ef13c42024",
+      "samples_selected": 3051
+    }
+  },
+  "purpose": "Verification only, never fed into integration or export",
+  "compact_raw_definition": "Unrounded values at all Excel physical samples; false valid-mask entries contain zero storage fillers, NOT physical zero values",
+  "reference_artifacts_sha256": {
+    "reference_cells.npz": "b3b918f7d9c90cc1b56e764619f8c965898e5fb430b54b1a8bd54ab25b6fc179",
+    "reference_unrounded.npz": "d24737891d2e193ec608566818b138f444beca6d4e1945888146157e4b870672"
+  },
+  "source_files_unchanged_after_read": true
+}

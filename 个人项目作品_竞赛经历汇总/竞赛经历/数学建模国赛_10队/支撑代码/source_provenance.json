@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "original_sources": [
+    {
+      "source": "work/solver/drying_model.py",
+      "sha256": "db668a4097fbad544729680214a766ab91d495891bf73ac9ff314417ba8ded57",
+      "total_lines": 361,
+      "selected_symbols": {
+        "_read_numeric_workbook": {
+          "start_line": 31,
+          "end_line": 54
+        },
+        "InputTables": {
+          "start_line": 58,
+          "end_line": 112
+        },
+        "Grid": {
+          "start_line": 116,
+          "end_line": 130
+        },
+        "harmonic": {
+          "start_line": 133,
+          "end_line": 136
+        },
+        "properties": {
+          "start_line": 139,
+          "end_line": 162
+        },
+        "DryingModel": {
+          "start_line": 165,
+          "end_line": 217
+        },
+        "CaseSolution": {
+          "start_line": 221,
+          "end_line": 241
+        },
+        "integrate_case": {
+          "start_line": 244,
+          "end_line": 334
+        }
+      }
+    },
+    {
+      "source": "work/solver/refined_grid.py",
+      "sha256": "274a7e9d9ad029ef788d234c9c7f06da7845efcee512b7116525fd0139feb81a",
+      "total_lines": 348,
+      "selected_symbols": {
+        "NonuniformGrid": {
+          "start_line": 59,
+          "end_line": 79
+        },
+        "model_for": {
+          "start_line": 82,
+          "end_line": 89
+        },
+        "tight_time_controls": {
+          "start_line": 93,
+          "end_line": 105
+        }
+      }
+    },
+    {
+      "source": "work/solver/production_validate.py",
+      "sha256": "a745c9b45c7b89dd3307800f959647027c4beb7dfae11ce29786daeb9dbed5d9",
+      "total_lines": 1183,
+      "selected_symbols": {
+        "first_root": {
+          "start_line": 159,
+          "end_line": 208
+        },
+        "centre_polynomial_certificate": {
+          "start_line": 211,
+          "end_line": 261
+        },
+        "do_sample": {
+          "start_line": 470,
+          "end_line": 514
+        },
+        "do_export": {
+          "start_line": 723,
+          "end_line": 787
+        }
+      }
+    },
+    {
+      "source": "work/scripts/export_results.py",
+      "sha256": "8a947df455fc184ad88c6753ea608829bde01c98f3a3fdecc7e012f49db5271b",
+      "total_lines": 538,
+      "selected_symbols": {
+        "q4": {
+          "start_line": 68,
+          "end_line": 70
+        },
+        "interpolate": {
+          "start_line": 236,
+          "end_line": 247
+        },
+        "workbook": {
+          "start_line": 269,
+          "end_line": 363
+        }
+      }
+    }
+  ],
+  "policy": "Local standalone adaptations preserve the effective PDE and floating-point operation order; original files are not imported at run time. Line numbers are 1-based. Source hashes identify originals, not the adaptations.",
+  "original_production_run_ids": {
+    "Q1_solve": "0010_solve_Q1_N960_p2_baseline",
+    "Q23_verified_import": "0008_import_Q23_N960_p2_tight",
+    "Q4_solve": "0011_solve_Q4_N960_p2_baseline",
+    "Q1_sample": "0028_temporal_sample_Q1_N960_p2_baseline",
+    "Q23_sample": "0035_temporal_sample_Q23_N960_p2_tight",
+    "Q4_sample": "0042_temporal_sample_Q4_N960_p2_baseline",
+    "summary": "0051_assemble_summary"
+  },
+  "production_summary_sha256": "2446d71d7e00bf1add6c94b7fcd99ab9411a19801ea8124e8354d6081bcd6923",
+  "production_final_manifest_sha256": "022de4046d92bf1480c8bbf3f54a6c7db85e74ae1675b5321481442ead0ef094",
+  "production_pipeline_exit_code": 0
+}

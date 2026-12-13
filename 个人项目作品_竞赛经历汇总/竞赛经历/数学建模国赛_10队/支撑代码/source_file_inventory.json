@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "line_count_rule": "Physical source lines, including blank lines and comments; 1-based appendix line numbering.",
+  "files": [
+    {
+      "path": "build_reference.py",
+      "lines": 90,
+      "sha256": "959b47f76da1c425d0dba56b17c4c0d6ae0828729267ac5246cf82743507f988",
+      "role": "optional_reference_audit"
+    },
+    {
+      "path": "drying_model.py",
+      "lines": 333,
+      "sha256": "c56e97c90e7a9c3fbb4de23c09cb2bf3b3be69751aa32907a524f84e1825f31a",
+      "role": "core_reproduction"
+    },
+    {
+      "path": "export_workbooks.py",
+      "lines": 148,
+      "sha256": "08b77ec3c872632926b98ac27f372fa7cd8ce4b73624dad3ba791d552b250370",
+      "role": "core_reproduction"
+    },
+    {
+      "path": "grid_and_root.py",
+      "lines": 148,
+      "sha256": "88ffe7346e89d6cf8ea405b5994e215e74f783bb435eac6bb79a3c78d7f11223",
+      "role": "core_reproduction"
+    },
+    {
+      "path": "run_reproduction.py",
+      "lines": 242,
+      "sha256": "9e5e83eaa0039fcea5013d71d407a50364196ad6da0e64122d33e15d8a1ade10",
+      "role": "core_reproduction"
+    },
+    {
+      "path": "validate_results.py",
+      "lines": 118,
+      "sha256": "432fa10c6ecceeb8030b60b84a15675467224584e13149a34ad75291c9d01cfa",
+      "role": "core_reproduction"
+    },
+    {
+      "path": "verify_full_grid.py",
+      "lines": 64,
+      "sha256": "b12502283d5d63938cd68990406cbd18941db7a09a4a6190efa6cc6596e474b5",
+      "role": "optional_reference_audit"
+    }
+  ],
+  "all_python_lines": 1143,
+  "core_python_lines": 989
+}

@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "release_scope": ".",
+  "exclude_sibling_runtime": true,
+  "size_limit_decimal_bytes": 20000000,
+  "entries_bytes": 10030463,
+  "files": {
+    "README.md": {
+      "sha256": "3fda60b24010525def07d76cf14025ab931d91ecc04be0f964cdc13df411d43e",
+      "bytes": 13536
+    },
+    "build_reference.py": {
+      "sha256": "959b47f76da1c425d0dba56b17c4c0d6ae0828729267ac5246cf82743507f988",
+      "bytes": 4785
+    },
+    "core_equation_equivalence.json": {
+      "sha256": "5bfda849f894853341805bbb359e61e41ddef41756c880d867953317e3ffe107",
+      "bytes": 344
+    },
+    "drying_model.py": {
+      "sha256": "c56e97c90e7a9c3fbb4de23c09cb2bf3b3be69751aa32907a524f84e1825f31a",
+      "bytes": 14152
+    },
+    "evidence/attempt_01_family_exits.json": {
+      "sha256": "bb699c12abe2f8b12570c522633650da81043336de91e34dc3b6e6bc3ff27112",
+      "bytes": 1623
+    },
+    "evidence/attempt_01_launcher.json": {
+      "sha256": "50e2395303e9231d1bff38db6fa6374f9fb07dc4154deb1fd6818383227aaa29",
+      "bytes": 308
+    },
+    "evidence/default_run/execution_records.json": {
+      "sha256": "159e2c18d3ea3ff4a21384174df8ce017f7720ce6e0db73cb96b2534be18b712",
+      "bytes": 1679
+    },
+    "evidence/default_run/launcher_result.json": {
+      "sha256": "f4e1b6cbda05e6cb805bf65d24d7025567d713ccfb858693fccdc979e80d9031",
+      "bytes": 327
+    },
+    "evidence/default_run/reproduction_validation.json": {
+      "sha256": "b0a39732f8b6b4a9d407096953cbea10ac96f4bd892b0a812f9e61b128bad375",
+      "bytes": 6766
+    },
+    "evidence/default_run/run_manifest.json": {
+      "sha256": "dc21b7c52ae41ab9e727bb16ee0ec3a2bbf52bd3d93fee9436450c2680d27e78",
+      "bytes": 21635
+    },
+    "evidence/execution_records.json": {
+      "sha256": "23f7f0f0bc9e3404d0737c2698ccc048c6cad233625c3b523b1f9ff1181ecf0a",
+      "bytes": 1623
+    },
+    "evidence/full_grid_validation.json": {
+      "sha256": "6b9653527d7a974e6038496fde9b1911fad6cbe8db057591517b738510c6f4ea",
+      "bytes": 4861
+    },
+    "evidence/launcher_result.json": {
+      "sha256": "ad476b1a1bb0d82c9c5307e025bd20dfcba9d3c6fb907050bb00f1689797227c",
+      "bytes": 304
+    },
+    "evidence/run_manifest.json": {
+      "sha256": "57ad2ff5f40ef13497eb45c74a0ef47156de385aaf252d4c7b2996bd3efc8f3d",
+      "bytes": 21637
+    },
+    "export_workbooks.py": {
+      "sha256": "08b77ec3c872632926b98ac27f372fa7cd8ce4b73624dad3ba791d552b250370",
+      "bytes": 7563
+    },
+    "grid_and_root.py": {
+      "sha256": "88ffe7346e89d6cf8ea405b5994e215e74f783bb435eac6bb79a3c78d7f11223",
+      "bytes": 7604
+    },
+    "input_manifest.json": {
+      "sha256": "21193d079d7fe5e11faef4f02c5658fd2d9893f4f601923dace8e587211d4b33",
+      "bytes": 1011
+    },
+    "inputs/result1.xlsx": {
+      "sha256": "23b261b295c1b787d000eebbca6521c37075107b6fcf78724f8d395ce1798ff4",
+      "bytes": 10073
+    },
+    "inputs/result2.xlsx": {
+      "sha256": "23b261b295c1b787d000eebbca6521c37075107b6fcf78724f8d395ce1798ff4",
+      "bytes": 10073
+    },
+    "inputs/result3.xlsx": {
+      "sha256": "07e4793d620a7f899804c0298d49a16a197960440fd47f8bb780c57ec27e2859",
+      "bytes": 9345
+    },
+    "inputs/result4.xlsx": {
+      "sha256": "86e9300ffa3d30c43de895ea6723da943e85b8740b137bcae5af7107f076eeac",
+      "bytes": 9351
+    },
+    "inputs/附件1.xlsx": {
+      "sha256": "7ef32870abeef420b89560b2530ff60dfe4255917805151d89988d0311af9dd7",
+      "bytes": 16586
+    },
+    "inputs/附件2.xlsx": {
+      "sha256": "5563acbfa4b4afb10cc6c03e2207e5369bf39da27576672aff14cc5c32e704af",
+      "bytes": 11485
+    },
+    "package_audit.json": {
+      "sha256": "fb0ac0e3d0a10ea8a41e07d8100b52e07b2cf0c8f340637dda0e92888e8b2513",
+      "bytes": 456
+    },
+    "production_settings.json": {
+      "sha256": "30b0c84da299fffec1bd21756b9f306c9a1e87b1ebd94b580e4f9f6e174f2e2c",
+      "bytes": 3904
+    },
+    "reference_cells.npz": {
+      "sha256": "b3b918f7d9c90cc1b56e764619f8c965898e5fb430b54b1a8bd54ab25b6fc179",
+      "bytes": 1677868
+    },
+    "reference_manifest.json": {
+      "sha256": "5d3fd3bedd5abfba9e1dfc2460842d1dd6619041fb0a620bf574e42dc7892954",
+      "bytes": 3744
+    },
+    "reference_unrounded.npz": {
+      "sha256": "d24737891d2e193ec608566818b138f444beca6d4e1945888146157e4b870672",
+      "bytes": 4600691
+    },
+    "reproduction_validation.json": {
+      "sha256": "27203c79d1a6b7e4ace49439184e7c68a34afd423bb0b3deb2bb9ad7c0d05c0b",
+      "bytes": 20745
+    },
+    "requirements.txt": {
+      "sha256": "7e8c612d0093ad9a20369f5b437584de3373f525bd76e18bc115249fed72be0c",
+      "bytes": 43
+    },
+    "run_reproduction.py": {
+      "sha256": "9e5e83eaa0039fcea5013d71d407a50364196ad6da0e64122d33e15d8a1ade10",
+      "bytes": 11911
+    },
+    "source_file_inventory.json": {
+      "sha256": "6fa0df271f654a7005228f3eb37fa6ea907b803ed29ce8fe2b405519b661116e",
+      "bytes": 1535
+    },
+    "source_provenance.json": {
+      "sha256": "b2997baae33002ff8b7a216503446aa61f807dc828a3b07a544e22a37653886d",
+      "bytes": 3424
+    },
+    "validate_results.py": {
+      "sha256": "432fa10c6ecceeb8030b60b84a15675467224584e13149a34ad75291c9d01cfa",
+      "bytes": 6890
+    },
+    "verified_results/result1.xlsx": {
+      "sha256": "3a1d111dc6ad902d549f908159b9f7c0323f731a0664333edecd0b1ca2c78e9b",
+      "bytes": 382506
+    },
+    "verified_results/result2.xlsx": {
+      "sha256": "12c8d0a71bf8728a3a0a57145138b82303270f91e55991f3d7d898bdac90c3e1",
+      "bytes": 2464299
+    },
+    "verified_results/result3.xlsx": {
+      "sha256": "7e403253b53417374106856d69d8f94142e2011f805f8c268dd115b0c2a96c22",
+      "bytes": 351884
+    },
+    "verified_results/result4.xlsx": {
+      "sha256": "9871f54bd1be7c7e7330799bfff94e176548db07df2f09e598c8a449d7ddc6a0",
+      "bytes": 320665
+    },
+    "verify_full_grid.py": {
+      "sha256": "b12502283d5d63938cd68990406cbd18941db7a09a4a6190efa6cc6596e474b5",
+      "bytes": 3227
+    }
+  },
+  "self_hash_policy": "This manifest does not hash itself; SHA256SUMS includes this manifest and all listed files, and excludes SHA256SUMS itself."
+}

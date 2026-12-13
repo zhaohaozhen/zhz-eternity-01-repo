@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "common_settings": {
+    "N_intervals": 960,
+    "surface_power": 2.0,
+    "method": "BDF",
+    "rtol": 1e-09,
+    "atol_T": 1e-09,
+    "atol_C": 1e-11,
+    "atol_loss": 1e-11,
+    "max_step_0_to_4h_s": 15.0,
+    "max_step_after_4h_s": 150.0
+  },
+  "families": {
+    "Q1": {
+      "source_metadata": "Q1_N960_p2_baseline.json",
+      "source_metadata_sha256": "0878ec69ab8697bf6e4bccc69fe974a56b2439838c37efe4a17d875e3879bd93",
+      "fixed_integration_end_s": 1800.0,
+      "reference_root_time_s": null,
+      "reference_strict_end_time_s": null,
+      "production_output_end_s": 1800.0,
+      "reference_solver_diagnostics": {
+        "accepted_state_min_C": 1.5102354569872776,
+        "accepted_max_abs_water_balance_residual": 3.1086244689504383e-15,
+        "final_max_C": 2.5499923970478307,
+        "final_min_C": 1.5102354569872776,
+        "final_weighted_C": 2.2935570229304627,
+        "final_cumulative_loss": 0.2564429770695372,
+        "final_water_balance_residual": 0.0,
+        "root_event_abs_residual": null,
+        "strict_margin_below_threshold": null,
+        "strict_delay_from_root_seconds": null,
+        "nfev": 3959,
+        "njev": 86,
+        "nlu": 457,
+        "segments": 1,
+        "accepted_steps": 1701,
+        "denominator_protected_rhs_calls": 0,
+        "negative_C_clipped": false
+      }
+    },
+    "Q23": {
+      "source_metadata": "Q23_N960_p2_tight.json",
+      "source_metadata_sha256": "3c5b39dc9452445cc0c909179df2ab2d98d49c5c065116ab73550db33654a66b",
+      "fixed_integration_end_s": 515213.0,
+      "reference_root_time_s": 205810.5022070752,
+      "reference_strict_end_time_s": 205812.0,
+      "production_output_end_s": 205812.0,
+      "reference_solver_diagnostics": {
+        "accepted_state_min_C": 0.05042501244073617,
+        "accepted_max_abs_water_balance_residual": 8.881784197001252e-15,
+        "final_max_C": 0.11078695751725316,
+        "final_min_C": 0.05042501244073617,
+        "final_weighted_C": 0.09501881033805941,
+        "final_cumulative_loss": 2.4549811896619365,
+        "final_water_balance_residual": -3.9968028886505635e-15,
+        "root_event_abs_residual": null,
+        "strict_margin_below_threshold": null,
+        "strict_delay_from_root_seconds": null,
+        "nfev": 34303,
+        "njev": 658,
+        "nlu": 3840,
+        "segments": 3,
+        "accepted_steps": 14543,
+        "denominator_protected_rhs_calls": 0,
+        "negative_C_clipped": false
+      }
+    },
+    "Q4": {
+      "source_metadata": "Q4_N960_p2_baseline.json",
+      "source_metadata_sha256": "1c52eb92f081345c71fd3bccc835b54037ec6f845918897ee27f2c567d1c33a2",
+      "fixed_integration_end_s": 183030.0,
+      "reference_root_time_s": 182967.50651206274,
+      "reference_strict_end_time_s": 182969.0,
+      "production_output_end_s": 182969.0,
+      "reference_solver_diagnostics": {
+        "accepted_state_min_C": 0.05249436425942193,
+        "accepted_max_abs_water_balance_residual": 1.3322676295501878e-14,
+        "final_max_C": 0.14996772475445078,
+        "final_min_C": 0.05249436425942193,
+        "final_weighted_C": 0.11837786195971119,
+        "final_cumulative_loss": 2.4316221380402934,
+        "final_water_balance_residual": 4.884981308350689e-15,
+        "root_event_abs_residual": null,
+        "strict_margin_below_threshold": null,
+        "strict_delay_from_root_seconds": null,
+        "nfev": 35604,
+        "njev": 776,
+        "nlu": 4486,
+        "segments": 102,
+        "accepted_steps": 15272,
+        "denominator_protected_rhs_calls": 0,
+        "negative_C_clipped": false
+      }
+    }
+  },
+  "source_summary_sha256": "2446d71d7e00bf1add6c94b7fcd99ab9411a19801ea8124e8354d6081bcd6923",
+  "production_approved_utc": "2026-09-11T09:52:17.377459+00:00",
+  "reference_versions": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5"
+  }
+}

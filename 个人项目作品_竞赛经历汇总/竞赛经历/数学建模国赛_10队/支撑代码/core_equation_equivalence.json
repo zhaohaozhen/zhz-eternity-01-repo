@@ -1,0 +1,19 @@
+{
+  "ast_identical_core_symbols": [
+    "_read_numeric_workbook",
+    "Grid",
+    "harmonic",
+    "properties",
+    "DryingModel",
+    "CaseSolution"
+  ],
+  "ast_identical_grid_symbols": [
+    "NonuniformGrid",
+    "model_for"
+  ],
+  "ast_identical_root_symbols": [
+    "first_root",
+    "centre_polynomial_certificate"
+  ],
+  "passed": true
+}

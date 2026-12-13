@@ -1,0 +1,32 @@
+{
+  "inputs/附件1.xlsx": {
+    "sha256": "7ef32870abeef420b89560b2530ff60dfe4255917805151d89988d0311af9dd7",
+    "bytes": 16586,
+    "source": "附件1.xlsx"
+  },
+  "inputs/附件2.xlsx": {
+    "sha256": "5563acbfa4b4afb10cc6c03e2207e5369bf39da27576672aff14cc5c32e704af",
+    "bytes": 11485,
+    "source": "附件2.xlsx"
+  },
+  "inputs/result1.xlsx": {
+    "sha256": "23b261b295c1b787d000eebbca6521c37075107b6fcf78724f8d395ce1798ff4",
+    "bytes": 10073,
+    "source": "附件3/result1.xlsx"
+  },
+  "inputs/result2.xlsx": {
+    "sha256": "23b261b295c1b787d000eebbca6521c37075107b6fcf78724f8d395ce1798ff4",
+    "bytes": 10073,
+    "source": "附件3/result2.xlsx"
+  },
+  "inputs/result3.xlsx": {
+    "sha256": "07e4793d620a7f899804c0298d49a16a197960440fd47f8bb780c57ec27e2859",
+    "bytes": 9345,
+    "source": "附件3/result3.xlsx"
+  },
+  "inputs/result4.xlsx": {
+    "sha256": "86e9300ffa3d30c43de895ea6723da943e85b8740b137bcae5af7107f076eeac",
+    "bytes": 9351,
+    "source": "附件3/result4.xlsx"
+  }
+}

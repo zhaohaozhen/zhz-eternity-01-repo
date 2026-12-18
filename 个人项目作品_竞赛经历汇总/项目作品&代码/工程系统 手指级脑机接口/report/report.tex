@@ -1,0 +1,530 @@
+% !TEX program = xelatex
+\documentclass[10pt,twocolumn,a4paper]{ctexart}
+
+\usepackage{geometry}
+\geometry{left=1.75cm,right=1.75cm,top=1.9cm,bottom=2.1cm,columnsep=0.72cm}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{threeparttable}
+\usepackage{capt-of}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={从解码精度到系统可用性：手指级非侵入式脑机接口的二次分析与工程权衡},
+  pdfauthor={第2组 赵好真 王秋果 李垣泽 王怡忱},
+  pdfsubject={系统思维与工程创新课程作业}
+}
+
+\setCJKmainfont{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Cascadia Code}
+\setmainfont{Tinos}[BoldFont=Tinos Bold, ItalicFont=Tinos Italic,
+  BoldItalicFont=Tinos Bold Italic]
+
+\captionsetup{font=small,labelsep=quad,skip=3pt}
+\ctexset{
+  section/format = \large\bfseries\sffamily,
+  subsection/format = \normalsize\bfseries\sffamily,
+  subsubsection/format = \normalsize\bfseries
+}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\setlength{\parskip}{0pt}
+\linespread{1.18}
+\pagestyle{plain}
+
+\begin{document}
+
+\twocolumn[{
+\begin{center}
+{\zihao{2}\bfseries 从解码精度到系统可用性：\\[3pt]
+手指级非侵入式脑机接口的二次分析与工程权衡\par}
+\vspace{5pt}
+{\zihao{5}——基于 Ding 等（2025）公开数据的系统思维研究\par}
+\vspace{9pt}
+{\zihao{5} 第 2 组\quad 赵好真，王秋果，李垣泽，王怡忱\par}
+\vspace{2pt}
+\vspace{3pt}
+{\zihao{6}课程：系统思维与工程创新\quad 指导教师：张会雄\par}
+\end{center}
+\vspace{4pt}
+\hrule height 0.8pt
+\vspace{7pt}
+
+\begin{minipage}{0.94\textwidth}
+\zihao{5}
+\noindent\textbf{摘\quad 要}：非侵入式脑机接口（BCI）研究常以在线解码准确率衡量成败，但一个系统能否真正被使用，取决于信息传输率、校准成本、硬件约束与人群异质性之间的耦合。本文以 Ding 等 2025 年发表于 \textit{Nature Communications} 的手指级 EEG-BCI 研究为对象，利用其公开的 21 名受试者逐人汇总数据开展系统级二次分析，围绕六个工程决策问题重新计算指标：类别数、手指组合、微调策略、通道与频带缩减、决策平滑、学习与响应者筛选。结果表明：（1）三分类准确率虽达 60.62\%，其信息传输率（5.48 bit/min）却显著低于二分类（7.22 bit/min，$\Delta=-1.74$，95\%CI $-3.17\sim-0.57$，$p=0.007$），仅 5/21 名受试者适合三分类；（2）拇指—小指是二指最优组合（运动想象 77.58\%），三指最优为拇指—中指—小指（56.46\%），四指降至 43.61\%；（3）微调在会话 2 提升 6.6\textasciitilde10.8 个百分点，但收益随基线升高而减小（运动想象二分类 $\rho=-0.56$，$p=0.008$）；（4）通道由 128 减至 21，准确率保留 97.2\%\textasciitilde99.8\%（FDR 校正后均不显著），仅保留 Alpha 频带在二分类下几乎无损（99.96\%）；（5）指数平滑使标签切换次数下降 64\%、全指全中率（二/三分类合并）由 30.1\% 升至 51.3\%，合并准确率无显著变化；（6）21 名“响应者”来自 49 名入组者，若被排除者平均准确率在 50\%\textasciitilde70\% 之间，全队列均值仅为 66.5\%\textasciitilde75.7\%。补做的稳健性检验进一步显示：拇指—小指只在 15/21 人（运动想象）上为个体最优，21 导配置在 6/21 人上损失超过 5 pp，单次会话测量的重测相关为 0.80，故均值结论必须附个体边界。据此，本文将“精度—信息率—成本—可及性”刻画为一个多目标系统问题，指出真正的杠杆点在于任务粒度、评价指标与分级控制规则，而非单一分类器精度。另行开展的 S01 原始 EEG 流程验证在 R02 的 10 个试次上达到 70\% 试次级准确率，但两次运行波动与过拟合迹象明显，仅用于检验流程，不作为群体性能结论。
+
+\vspace{4pt}
+\noindent\textbf{关键词}：脑机接口；运动想象；系统思维；信息传输率；工程权衡；二次分析
+
+\vspace{5pt}
+\noindent\textbf{中图分类号}：TP391\quad\textbf{文献标志码}：A
+\vspace{6pt}
+
+\noindent\textbf{Abstract}: Non-invasive brain--computer interfaces (BCIs) are usually judged by online decoding accuracy, yet whether a system is usable depends on the coupling among information transfer rate (ITR), calibration cost, hardware constraints, and population heterogeneity. Taking the finger-level EEG-BCI study of Ding et al. (\textit{Nature Communications}, 2025) as the object, this paper performs a systems-level secondary analysis of its published per-participant summary data ($n=21$). Six engineering decisions are re-evaluated: the number of classes, finger combinations, fine-tuning, channel and frequency-band reduction, decision smoothing, and learning/responder screening. Three-finger accuracy reached 60.62\%, but its ITR (5.48 bit/min) was significantly lower than that of the two-finger paradigm (7.22 bit/min; $\Delta=-1.74$, 95\%CI $-3.17$ to $-0.57$, $p=0.007$); only 5 of 21 participants benefited from the third class. The thumb--pinky pair was optimal for two-finger decoding (77.58\% for motor imagery), the thumb--middle--pinky triplet for three fingers (56.46\%), and four-finger accuracy fell to 43.61\%. Fine-tuning added 6.6--10.8 percentage points in Session~2, with gains inversely related to baseline performance ($\rho=-0.56$, $p=0.008$). Reducing 128 channels to 21 retained 97.2--99.8\% of accuracy, and an Alpha-only decoder retained 99.96\% in the two-class MI task. Exponential smoothing cut label shifts by 64\% and raised the all-hit ratio from 30.1\% to 51.3\% without changing accuracy. Finally, the 21 responders were drawn from 49 enrolled participants; under plausible assumptions for the 18 excluded participants, the full-cohort mean would be 66.5--75.7\%. Robustness checks show that the thumb--pinky pair was individually optimal in only 15 of 21 participants in motor imagery, that 21 channels cost more than 5 percentage points in 6 of 21, and that session-to-session reliability was $r=0.80$; group-level conclusions therefore carry individual-level boundary conditions. The paper frames accuracy, information rate, cost, and accessibility as a multi-objective system problem, and identifies task granularity, the evaluation criterion, and graded control rules---rather than classifier accuracy alone---as the effective leverage points. A separate S01 raw-EEG pipeline run achieved 70% trial-level accuracy on 10 held-out R02 trials, but showed run variability and overfitting; it is reported only as a workflow check, not population evidence.
+
+\vspace{3pt}
+\noindent\textbf{Keywords}: brain--computer interface; motor imagery; systems thinking; information transfer rate; engineering trade-off; secondary analysis
+\end{minipage}
+\vspace{4pt}
+\hrule height 0.4pt
+\vspace{8pt}
+}]
+
+\section{引言}
+
+\subsection{从“能解码”到“能用”}
+
+脑机接口（brain--computer interface, BCI）绕过外周神经与肌肉，把中枢神经活动直接转换为控制指令，为运动通路受损者提供了新的输出通道\cite{wolpaw2002}。在众多范式中，基于头皮脑电（EEG）的运动想象（motor imagery, MI）BCI 因无创、低成本、便携而最接近日常使用；但其信噪比低、空间分辨率有限，长期停留在“大关节、少类别”的控制水平。2025 年，Ding 等实现了手指级的实时机器人手控制：21 名受试者在两指与三指任务中分别达到 80.56\% 与 60.61\% 的在线准确率，并通过冻结前四层的微调让模型随会话持续适配\cite{ding2025}。这项工作把非侵入式 BCI 的控制粒度推进到了单指层面，是范式层面的重要进展。
+
+然而，实验室中的“准确率”与真实系统中的“可用性”并不是同一个量。一个 80\% 准确率的二分类器，在 3 s 试次下每秒只能传递约 0.1 bit 的信息；一套需要 128 导联、每次使用前重新校准的系统，难以进入家庭；一个只在“响应者”中验证的方案，其人群可及性可能远低于标题数字给人的印象。正是这些被单点指标遮蔽的耦合关系，构成了系统思维要处理的问题。
+
+课程参考书提供了一个更直接的表述。万维钢把系统思维概括为“凡人畏果，菩萨畏因，佛畏系统”：准确率是“果”，任务设计、评价口径、校准预算与人群结构是“因”；只盯住果，就会把系统问题误当成调参问题\cite{wan2022}。Carse 则区分了两种游戏：有限游戏以取胜为目的，有明确边界与规则；无限游戏以让游戏继续为目的，边界随参与者而变\cite{carse1986}。论文的基准测试是有限游戏，康复中的日常使用是无限游戏。本文的核心追问因此可以写成：\emph{一项在有限游戏中获胜的技术，是否具备让无限游戏继续下去的条件？}
+
+\subsection{相关工作}
+
+手指级解码方面，已有研究利用高密度 EEG、源成像或侵入式电极提高手指间的可分性；非侵入式条件下，手指间的皮层表征高度重叠，解码难度随类别数迅速上升。算法方面，EEGNet 以紧凑的深度可分离卷积同时建模时域与空域特征\cite{lawhern2018}，CSP/FBCSP 仍是经典基线\cite{ramoser2000,lotte2018}；微调与迁移学习被用于跨会话漂移。系统层面，通道缩减、频带选择、输出平滑与置信门控是工程落地常用的四类手段，但多数研究报告的是单一环节的增益，缺少在同一数据上对“代价—收益”的统一度量；感觉运动节律 BCI 的系统性综述可参见文献\cite{he2015}。
+
+BCI 可用性还受人群异质性制约。文献估计约 15\%\textasciitilde30\% 的使用者对感觉运动节律范式不响应\cite{vidaurre2010}；人机共适应（co-adaptation）则要求算法与用户在使用中相互学习\cite{perdikis2020}。这些现象说明，BCI 的性能不是分类器的固有属性，而是“人—机—任务—环境”共同决定的系统属性。
+
+\subsection{本文工作}
+
+本文主体把 Ding 等公开的逐受试者汇总数据当作一个“系统实验台”开展二次分析；另将 S01 原始 EEG 的 R01 训练与 R02 留出评估作为独立的小规模流程验证，不与 21 人汇总数据合并，从六个工程决策出发做二次分析，回答三个问题：其一，论文报告的精度在换成系统级指标后是否依然成立；其二，各项工程手段的代价与收益如何排序；其三，哪些决策属于高杠杆点。主要贡献为：（1）建立了一套可复现的二次分析管线（数据抽取、配对统计、bootstrap 置信区间、FDR 校正），复现了论文的全部 headline 数字；（2）量化了类别数、手指组合、微调、通道、频带、平滑与筛选七类决策的系统代价；（3）利用 Source Data 中未使用的逐类别与逐试次数据检验 ITR 假设、并列报告系统级指标，并在共同受试者子集上用混合效应模型复核学习趋势；（4）补做个体差异、重测信度、筛选临界值与 ITR 时间尺度等稳健性检验，把“均值结论”还原为带边界的条件结论；（5）用系统思维框架解释了“局部最优≠整体最优”，并给出可执行的设计建议。
+
+\section{系统思维分析框架}
+
+\subsection{系统边界与利益相关者}
+
+把手指级 BCI 界定为一个开放复杂系统\cite{qian1990}，其边界内至少包含六类要素：佩戴者（患者或健康受试者）、采集硬件（电极、放大器）、解码算法（预处理、网络、微调）、决策与人机接口（平滑、置信门控）、执行器（机械手）以及照护者与机构。边界的选择直接决定“性能”的含义：若只统计完成实验的 21 名响应者，系统是一个高精度专用工具；若把中途退出的 10 人与被排除的 18 人纳入，系统则是一个覆盖率约四成、性能分布很宽的通用的辅助设备。本文在结果部分同时报告这两种口径，正是为了把“边界选择”这一隐含假设显式化。系统的性能是要素交互中\textbf{涌现}出来的整体属性，改变边界或耦合关系，优化目标也随之改变。
+
+表\ref{tab:stakeholder} 列出主要利益相关者及其对设计的约束。可以看到，各方的诉求并不指向同一个目标函数：受试者要低误判与低训练负担，厂商要低成本与低退货率，机构要可追溯。系统工程的任务不是让某一项指标最大化，而是寻找同时满足约束的可行域。
+
+按系统工程的语言，手指级 BCI 属于\textbf{不良结构问题}（ill-structured problem）：目标多元且相互冲突，边界可争，评价标准随利益相关者而变\cite{rittel1973}。良结构问题可以用单一目标函数求最优；不良结构问题只能通过多指标并置、情景分析与敏感性检验逐步收敛。本文因此不追求唯一最优解，而是给出一组在明确边界内稳健的决策。霍尔三维结构把系统工程分为时间维（规划—拟定—研制—生产—安装—运行—更新）、逻辑维（问题定义—目标选择—系统综合—系统分析—最优化—决策—实施）与知识维（脑电、机器学习、人机交互、伦理）\cite{hall1962}。本文沿逻辑维展开，时间维放在第 5.6 节的生命周期讨论中，知识维体现为跨学科指标的并置。
+
+\begin{table}[t]
+\centering
+\caption{利益相关者诉求与系统约束}
+\label{tab:stakeholder}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}l X X@{}}
+\toprule
+利益相关者 & 核心诉求 & 对系统的约束 \\
+\midrule
+佩戴者 & 低误判、佩戴舒适、少训练 & 低误判率、少导联、短校准 \\
+照护者 & 指令可靠、响应及时 & 置信度可追溯、延迟可接受 \\
+设备厂商 & 低成本、低退货率 & 通道与算力受限、可量产 \\
+康复机构 & 数据可回溯、可复评 & 事件记录、模型版本留存 \\
+算法研究者 & 指标先进、可复现 & 公开数据与代码、口径一致 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{系统结构与信息流}
+
+图\ref{fig:system} 给出系统的六层结构与两条反馈通道。前向通路为：采集（128 导、1024 Hz）→ 预处理（0.3\textasciitilde40 Hz、分段、去伪迹）→ 时空解码（EEGNet-8,2，冻结前四层微调）→ 决策整形（指数平滑、多数投票、置信门控）→ 执行（机械手五指分级动作）→ 用户感知。两条反馈分别是：用户根据机械手的表现调整想象策略，形成\textbf{共适应回路}；系统把误判日志回流到校准环节，形成\textbf{校准回路}。
+
+需要强调，手指级控制能力是系统\textbf{涌现}出来的整体属性：没有任何单一通道、单一卷积核或单一频带“编码”了某根手指，能力只存在于采集—解码—决策—执行—感知的耦合之中。涌现意味着两件事：其一，单模块替换的收益有上限，必须看端到端指标；其二，评价不能只测分类器，还要测它嵌入系统后的行为。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig1_system.png}
+\caption{手指级 BCI 的系统结构与两条反馈回路。红色虚线为共适应回路，灰色点线为误判日志驱动的再校准回路；底部为系统级约束。}
+\label{fig:system}
+\end{figure*}
+
+\subsection{反馈、延迟与杠杆点}
+
+系统中有两条方向相反的回路。\textbf{增强回路}：解码漂移→误判增多→用户受挫、策略不稳定→脑电更偏离训练分布→误判继续上升。\textbf{调节回路}：微调与再校准追踪漂移，用户通过反馈学习更稳定的想象策略。两条回路的相对增益决定了系统能否长期停留在可用状态；而二者都存在\textbf{延迟}——微调要等到下一次会话，用户学习要跨越数天。延迟使系统容易出现“越调越不稳”的振荡，也解释了为什么单次离线调参无法替代在线共适应。反馈还是\textbf{非线性}的：准确率对类别数的响应不是线性的，ITR 在接近机会水平时急剧下降（式\eqref{eq:itr}），因此“再多做一点”的边际收益会在某个临界点突然反号。
+
+Meadows 把系统干预点按杠杆高低排序，认为改变目标与规则远比调整参数有效\cite{meadows2008}。对应到 BCI：调分类阈值、平滑系数属于低杠杆参数；改变校准频率属于中杠杆；而重新定义任务类别集合、把评价指标从准确率换成信息传输率、把“全自动”改为“分级共享控制”，则属于高杠杆的规则与目标层。本文第 4 节的六项分析，实际上是在同一数据上估计这些杠杆的大小。
+
+\subsection{评价指标}
+
+设类别数为 $K$、单试次时长 $T$、平衡测试集上的准确率为 $P$，Wolpaw 信息传输率为\cite{wolpaw2000}
+\begin{equation}
+\mathrm{ITR}=\frac{60}{T}\left[\log_2 K+P\log_2 P+(1-P)\log_2\frac{1-P}{K-1}\right],
+\label{eq:itr}
+\end{equation}
+单位为 bit/min。式\eqref{eq:itr} 隐含三个假设：各类别等概率、试次独立、错误在其余类别间均匀分布。真实系统未必满足，因此本文用它做\textbf{相对比较}而非绝对吞吐量。当 $P$ 接近 $1/K$ 时 ITR 趋近 0，这使它天然惩罚“类别多但分不开”的配置——这正是本文最重要的观察之一。
+
+用 Carse 的游戏观来看\cite{carse1986}，准确率与 ITR 都是\textbf{有限游戏}的记分牌：边界由数据集划定，胜负由数字判定。康复中的长期使用却是\textbf{无限游戏}：目的不是赢过某个基准，而是让交互持续下去。两者的评价条件不同——无限游戏关心校准负担是否可承受、误动作是否可恢复、设备是否可维护、使用者是否愿意继续使用。本文因此把 ITR 当作有限游戏的记分牌，把覆盖率、校准成本与降级路径当作无限游戏的入场条件，二者并列而非相互替代。
+
+对于工程手段，定义相对保留率
+\begin{equation}
+R=\frac{\bar P_{\text{intervention}}}{\bar P_{\text{reference}}}\times 100\%,
+\label{eq:ret}
+\end{equation}
+并同时报告配对差值、bootstrap 95\% 置信区间与 Wilcoxon 符号秩检验 $p$ 值，多重比较采用 Benjamini--Hochberg FDR 校正。
+
+\section{数据与方法}
+
+\subsection{数据来源}
+
+数据为 Ding 等论文的出版方 Source Data（MOESM9），包含 34 个工作表，覆盖在线准确率（图 1、3）、会话内运行（图 2）、五会话学习曲线（图 4）、平滑实验（图 5）、离线手指组合（图 6）以及补充材料中的通道子集（图 S16）与频带（图 S14）。原始 EEG 与代码分别发布于 Kilthub（DOI: 10.1184/R1/29104040）与 GitHub（bfinl/Finger-BCI-Decoding）。
+
+本文用脚本把每个面板解析为长表，共得到在线记录 336 条、离线组合 924 条、通道 504 条、频带 630 条。作为口径校验，复现值与论文 headline 完全一致：运动想象会话 2 微调后二分类 80.57\%、三分类 60.62\%；实际运动为 81.10\% 与 60.12\%。这说明二次分析建立在与原文相同的数据口径上。
+
+\subsection{统计方法}
+
+所有比较均在受试者内配对进行（同一受试者的两种配置相减），报告均值差、10\,000 次 bootstrap 的 95\% 百分位区间与双尾 Wilcoxon 符号秩检验。对通道与频带的 24 组比较做 BH-FDR 校正。受试者级 ITR 先由各人的准确率按式\eqref{eq:itr} 计算，再在组内平均；同时报告“先平均准确率再算 ITR”的结果，二者差异反映指标的凸性（Jensen 不等式），本文在表格中同时给出以免误读。
+
+需要强调分析口径的边界：主体分析使用的 Source Data 是逐受试者汇总值，不含原始试次，因此主体部分不能重训模型或做交叉验证，属于系统层面的二次分析。为补充工程流程验证，我们另行取得并运行 S01 的原始 EEG，具体结果单列于结果部分；该单被试小样本实验不改变主体分析的证据口径，也不构成对论文整体的独立复现。
+
+\section{结果}
+
+\subsection{微调：一次性校准的收益与边界}
+
+图\ref{fig:finetune} 给出会话 2 中基座模型与微调模型的逐人配对。运动想象二分类由 73.93\% 提升到 80.57\%（$\Delta=+6.64$ pp，95\%CI $2.56\sim11.34$，$p=0.007$，15 人改善、4 人变差）；三分类由 52.66\% 提升到 60.62\%（$\Delta=+7.96$ pp，$5.34\sim10.63$，$p<0.001$，20/21 改善）。实际运动的增益更大：二分类 $+9.35$ pp，三分类 $+10.81$ pp（均 $p<0.01$）。会话 1 的增益普遍高于会话 2（8.56\textasciitilde10.36 pp），说明微调主要补偿“初始个体差异”，当基线已经较高时边际收益下降。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig2_finetune.png}
+\caption{会话 2 中基座模型与微调模型的逐受试者配对（$n=21$）。粗横线为组均值，蓝色为改善、红色为变差。}
+\label{fig:finetune}
+\end{figure*}
+
+这一解释得到相关分析的支持：在运动想象二分类中，微调增益与基座准确率显著负相关（Spearman $\rho=-0.564$，$p=0.008$），即基线越低、可补偿的空间越大；实际运动二分类的相关不显著（$\rho=-0.35$，$p=0.12$）。需要谨慎的是，负相关中也混有向均值回归的成分，本文无法把“真实补偿”与“统计回归”完全分离，但两种机制都指向同一工程结论：\textbf{微调应作为常规校准步骤而非性能突破手段}，其价值在于把低基线受试者拉回可用区间。
+
+\subsection{类别数：准确率与信息率的背离}
+
+三分类的准确率比二分类低约 20 个百分点，但类别数增加带来 $\log_2 3$ 的潜在收益，二者谁占上风并不显然。按式\eqref{eq:itr} 计算（$T=3$ s），运动想象二分类的受试者平均 ITR 为 7.22 bit/min（95\%CI $5.01\sim9.61$），三分类为 5.48 bit/min（$3.71\sim7.45$）；配对差 $\Delta=-1.74$ bit/min（$-3.17\sim-0.57$），Wilcoxon $p=0.007$。21 人中仅 5 人（S02、S06、S07、S12、S17）在三分类下获得更高信息率，其余 16 人二分类更优（图\ref{fig:itr}）。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig3_itr.png}
+\caption{左：逐受试者二分类与三分类 ITR 对比，对角线以上表示三分类更优；右：按二分类 ITR 排序的个体信息率。}
+\label{fig:itr}
+\end{figure*}
+
+个体差异很有说明性：S02 的二分类准确率 88.75\%、三分类 76.67\%，三分类 ITR 反而更高（11.36 对 9.85）；S05 的二分类 95.62\%、三分类仅 54.58\%，三分类 ITR 从 14.82 跌至 2.74。也就是说，“是否增加一个类别”不应由群体均值决定，而应由\textbf{个体在两种配置下的信息率}决定。这直接对应一条系统规则：类别集合是可按人配置的设计变量。
+
+\subsection{手指组合：可分辨性的结构约束}
+
+图\ref{fig:pairs} 给出四种手指两两组合的解码准确率。拇指—小指组合在运动想象与实际运动中均为最优（77.58\% 与 75.65\%），食指—中指最差（56.33\% 与 55.05\%）；这一排序与论文报告的皮层距离分析一致——拇指与小指在感觉运动皮层的表征距离最大。三指组合中最优为拇指—中指—小指（运动想象 56.46\%），四指降至 43.61\%（表\ref{tab:combo}）。以 ITR 衡量，二指最优配置为 5.28 bit/min，三指最优为 4.05，四指为 2.97；值得注意的是，四指的 ITR 仍高于最差的二指组合（0.94），说明“增加类别”并非一无是处，关键在于选对组合。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig4_pairs.png}
+\caption{手指两两组合的离线解码准确率（EEGNet，$n=21$）。对角线为同一手指，留空。}
+\label{fig:pairs}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{各手指数下的最优组合与信息率（离线，$n=21$；MI 为运动想象，ME 为实际运动，ITR 单位 bit/min）}
+\label{tab:combo}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+任务 & 手指数 & 最优组合 & 准确率/\% & ITR \\
+\midrule
+MI & 2 & 拇指—小指 & 77.58 & 5.28 \\
+MI & 3 & 拇指—中指—小指 & 56.46 & 4.05 \\
+MI & 4 & 全部 & 43.61 & 2.97 \\
+\midrule
+ME & 2 & 拇指—小指 & 75.65 & 4.21 \\
+ME & 3 & 拇指—中指—小指 & 54.21 & 2.92 \\
+ME & 4 & 全部 & 42.17 & 2.29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+同一切片上，EEGNet 优于 FBCSP：二指最优组合下运动想象 77.58\% 对 68.05\%，实际运动 75.65\% 对 67.32\%。这提示深度模型的价值主要体现在“组合可分性”的利用上，而非单纯提高某一对的精度。
+
+\subsection{硬件约束：通道与频带的代价}
+
+把 128 导缩减到 64、32、21 导，运动想象二分类准确率由 77.58\% 变为 75.40\%、76.03\%、75.59\%，保留率 97.2\%\textasciitilde98.0\%；三分类保留 99.1\%\textasciitilde100\%，四分类保留 99.8\%\textasciitilde100\%。所有配对检验经 FDR 校正后均不显著（$q\geq0.36$），实际运动的二分类也仅下降 2.1 pp（$q=0.36$）。换言之，\textbf{在这套感觉运动导联子集上，通道数不是当前瓶颈}（图\ref{fig:hardware}a）。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig5_channels_bands.png}
+\caption{（a）通道数由 128 减至 21 的准确率变化；（b）仅保留单一频带时的二分类准确率（EEGNet，$n=21$）。}
+\label{fig:hardware}
+\end{figure*}
+
+频带的结果更具工程意味。仅保留 Alpha（8\textasciitilde13 Hz）时，运动想象二分类为 75.30\%，与宽带 0.3\textasciitilde40 Hz 的 75.33\% 几乎相同（保留率 99.96\%，$p=0.61$）；实际运动为 72.10\% 对 75.67\%（保留率 95.3\%，$q=0.10$）。Beta 单独使用下降约 10\%\textasciitilde11\%，Theta 与 Delta 下降 16\%\textasciitilde20\%。三分类下 Alpha 仍保留 98.1\%（运动想象）与 95.9\%（实际运动）。这意味着一个 21 导、Alpha 带、低采样率的便携前端在原理上可行，代价主要是实际运动任务中约 3.6 pp 的损失。
+
+对通道子集的解释需要谨慎：这些子集是按感觉运动区域先验选出的，属于“有监督的硬件设计”，其无损结论不能直接外推到任意 21 导配置；在线使用时还需重新验证阻抗、共模抑制与佩戴稳定性。
+
+\subsection{决策平滑：用信息换稳定}
+
+指数平滑把历史预测以权重 $\alpha$ 融入当前决策。16 名受试者的配对结果显示（图\ref{fig:smoothing}）：运动想象的标签切换次数由 1.65 次/试次降至 0.60（$-64\%$，$p<0.001$，16/16 改善），全指全中率（二/三分类合并）由 30.1\% 升至 51.3\%（$+21.2$ pp，$p<0.001$，16/16 改善），合并准确率由 77.12\% 变为 77.92\%（$+0.8$ pp，$p=0.61$，不显著）。分层看，二分类准确率略降 1.3 pp、三分类略升 3.0 pp，方向相反但幅度都小于会话间重测噪声（6.5 pp），因此不构成系统性精度损失。实际运动同向：切换 1.75→0.73，全中率 26.3\%→42.6\%，准确率 71.88\%→72.27\%（$p=0.88$）。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig6_smoothing.png}
+\caption{平滑前后的三项指标（$n=16$）。误差为受试者内配对；准确率无显著变化，稳定性指标显著改善。}
+\label{fig:smoothing}
+\end{figure*}
+
+从系统角度看，平滑是一次典型的“用少量信息换取执行稳定性”的交易：它不改变单点分类能力，却显著减少了机械手的抖动与误动作。对于误动作代价远高于漏动作的康复场景，这种交易是划算的；但它也引入了额外延迟（平滑窗口越长，响应越滞后），因此 $\alpha$ 的选择应由任务的时间约束决定，而非追求最小的切换次数。
+
+\subsection{学习曲线：人的适应与平台期}
+
+16 名完成五个会话的受试者中，基座模型的二分类准确率由会话 1 的 67.93\% 升至会话 5 的 80.04\%（$+12.11$ pp，$p<0.001$），线性斜率约 2.50 pp/会话（$p=0.01$）；三分类由 44.53\% 升至 56.46\%（$+11.93$ pp）。逐会话微调后，二分类由 79.06\% 升至 84.69\%（$+5.62$ pp，$p=0.01$），三分类由 55.83\% 升至 70.55\%（$+14.71$ pp，$p<0.001$，斜率 3.35 pp/会话）。值得注意的是，三分类的基座曲线在会话 4 达到 63.54\% 后于会话 5 回落至 56.46\%，而微调曲线持续上升——这正是校准回路在发挥作用：人的学习并不单调，算法需要吸收这种波动。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig7_sessions.png}
+\caption{五个会话的学习曲线（$n=16$，误差棒为标准误）。虚线为机会水平。}
+\label{fig:sessions}
+\end{figure*}
+
+\subsection{响应者筛选：被标题数字遮蔽的人群}
+
+论文的 21 名受试者来自 49 名入组者：10 人退出，18 人被排除（13 人实际运动表现不达标，5 人实际运动正常但运动想象不足），最终 21 人进入分析。论文明确说明，筛选依据是前两次离线会话的表现，且结论不应外推到一般人群。本文把这一筛选的代价量化：若被排除的 18 人平均准确率为 50\%\textasciitilde70\%，则 39 名完成者的队列均值为 66.5\%\textasciitilde75.7\%（ITR 1.59\textasciitilde4.00 bit/min）；若把 10 名退出者也按同样分布计入，49 人队列均值为 63.1\%\textasciitilde74.5\%（ITR 1.00\textasciitilde3.63）。相对已发表的 80.57\%（5.79 bit/min），全队列的信息率下降约 30\%\textasciitilde80\%（图\ref{fig:screening}）。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig8_screening.png}
+\caption{被排除者平均准确率假设下的全队列均值。虚线为已发表的响应者均值 80.6\%。}
+\label{fig:screening}
+\end{figure}
+
+这一分析并非质疑论文，而是指出一个系统事实：\textbf{“BCI 的性能”必须连同其筛选规则一起报告}。49 人中 21 人可用，意味着这套范式当前的覆盖率约为 43\%；对未覆盖的人群，需要实际运动范式、替代特征或混合控制来兜底。把筛选规则视为系统的一部分，才能避免“响应者精度”被误读为“全民可用性”。
+
+\subsection{补充分析：类别级指标与共同受试者复核}
+
+前述分析主要依赖 Source Data 中的逐受试者准确率汇总值。本节进一步利用同一工作簿中此前未使用的两类数据：Fig.\,1CD/3CD/S1AB/S5AB 工作表提供的逐受试者、逐类别精确率与召回率（$21$ 人 $\times$ $2$ 任务 $\times$ $2$/$3$ 分类 $\times$ $2$ 会话 $\times$ $2$ 模型），以及 Fig.\,S1CD/S5CD 的逐试次标签—预测序列（二分类 $3360$ 试次、三分类 $5040$ 试次，按 $21$ 人等分）。这些仍是已发表数据的二次整理，工作簿不含原始 EEG 试次，因而不能重训解码器或做独立训练/测试划分。
+
+\textbf{ITR 假设的检验与并列指标。}逐试次数据表明各条件下类别严格均衡（二分类 $1680{:}1680$，三分类 $1680{:}1680{:}1680$，卡方检验 $p=1.00$；仅两处因剔除无效试次出现 $\leq0.12\%$ 偏移），故 ITR 的等概率假设在本实验内成立；但试次间的序列相关仍使独立性假设只能近似。表\ref{tab:sys} 把 ITR 与更直接的系统指标并列：宏平均 F1、最差类别召回率、类别召回极差、误动作率（$1-$准确率）以及平滑后的全程无误率（$n=16$）。三分类的最差类别召回仅 $40\%$（运动想象），各类召回极差达 $41$ pp，而二分类仅 $12$ pp——三分类的 ITR 劣势不仅来自准确率下降，更来自类别间的不均衡：食指常被误判为拇指或小指。
+
+\begin{table*}[t]
+\centering
+\caption{系统指标并列（会话 2，微调模型）。ITR 为逐受试者计算后取均值；全程无误率来自 16 人平滑子集。}
+\label{tab:sys}
+\small
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+任务/配置 & 准确率/\% & ITR & 宏F1 & 最差召回/\% & 误动作/\% & 全程无误/\% \\
+\midrule
+MI 2 & 80.57 & 7.22 & 0.81 & 75 & 19.4 & 61.9 \\
+MI 3 & 60.62 & 5.48 & 0.59 & 40 & 39.4 & 40.7 \\
+ME 2 & 81.10 & 7.37 & 0.81 & 74 & 18.9 & 54.8 \\
+ME 3 & 60.12 & 5.26 & 0.60 & 43 & 39.9 & 30.4 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig9_system_metrics.png}
+\caption{（a）同一配置下多类系统指标并列；（b）ITR 与宏平均 F1 的散点关系；（c）二/三分类的类别召回极差。}
+\label{fig:sysmetric}
+\end{figure*}
+
+\textbf{共同受试者复核。}五会话学习曲线的 $16$ 人（S02--S04、S06--S11、S13--S19）是 $21$ 名响应者的真子集，缺失 5 人为 S01、S05、S12、S20、S21。把会话 1--2 的微调增益限定在这 $16$ 人上重算（图\ref{fig:common}a）：运动想象二分类由全样本 $+6.64$ pp 变为 $+5.00$ pp，三分类由 $+7.96$ 变为 $+8.49$ pp；实际运动二分类由 $+9.35$ 变为 $+10.62$ pp，三分类由 $+10.81$ 变为 $+13.85$ pp。差异最大的是实际运动三分类（$3.04$ pp），说明子集并不系统性高估或低估微调收益。对这 $16$ 人拟合含受试者随机截距的线性混合效应模型，二分类基座/微调的会话斜率为 $2.50/1.38$ pp/会话（$p=0.001/0.002$），三分类为 $3.09/3.35$ pp/会话（$p<0.001/0.001$）；四个斜率的 95\%CI 均不含零，学习趋势稳健（图\ref{fig:common}b）。因此本文不把 $16$ 人与 $21$ 人的结果拼成同一总体，而是分别报告，并以共同受试者复核作为一致性检验。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig10_common_subjects.png}
+\caption{（a）微调增益：全样本 21 人与学习曲线共同 16 人的配对差及 bootstrap 95\%CI；（b）共同 16 人的五会话曲线与混合效应模型拟合。}
+\label{fig:common}
+\end{figure*}
+
+\subsection{稳健性与个体差异：均值结论的适用边界}
+
+群体均值回答“这套方案平均表现如何”，工程部署还需要回答“换一个人、换一天是否仍然成立”。本节用三组检验逼近这一边界（图\ref{fig:robust}）。
+
+\textbf{手指组合的个体最优并不唯一。}按受试者重建离线组合后，拇指—小指在运动想象中为 15/21 人的个体最优（95\%CI $50.0\%\textasciitilde86.2\%$），在实际运动中为 13/21 人；其余人的最优组合是食指—小指（运动想象 6 人、实际运动 5 人）或拇指—中指（实际运动 3 人）。群体层面，拇指—小指相对次优的食指—小指仍有稳定优势（运动想象 $+4.60$ pp，95\%CI $0.99\textasciitilde8.12$，$p=0.029$；实际运动 $+5.56$ pp，$2.18\textasciitilde8.93$，$p=0.006$）；但若把比较对象换成“每个人自己的最优其他组合”，均值优势降为 $+2.41$ pp（$-0.43\textasciitilde5.04$，$p=0.11$），不再显著。换言之，\textbf{群体排序可靠，个体最优不可外推}：默认配置可以是拇指—小指，上线前仍应做一次短时个体筛选。
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig11_robustness.png}
+\caption{稳健性与个体差异。（a）每名受试者“拇指—小指”相对其最优其他组合的差值，15/21 为正但均值优势不显著；（b）21 导相对 128 导的逐人损失，虚线为 $-5$ pp；（c）会话 1 与会话 2 的准确率重测关系（$r=0.80$）。}
+\label{fig:robust}
+\end{figure*}
+
+\textbf{“平均无损”掩盖了尾部损失。}21 导相对 128 导的平均差为 $-1.99$ pp（$-4.54\textasciitilde0.57$，$p=0.15$），但 6/21 人的降幅超过 5 pp，最差一人下降 13.3 pp；三分类同样有 6/21 人降幅超过 5 pp，最差 18.8 pp。仅保留 Alpha 频带时平均差仅 $-0.03$ pp，仍有 4/21 人下降超过 5 pp。均值不显著只说明“总体没有系统性损失”，并不保证“每个人都没有损失”。对康复设备而言，尾部用户恰恰是最需要保留通道的人，因此合理的规则是“默认便携配置 + 个体失败时回退到 64 导”，而不是一刀切地砍到 21 导。
+
+\textbf{单次测量本身带有噪声。}同一受试者会话 1 与会话 2 的准确率相关为 $r=0.80$（运动想象二分类；三分类 $r=0.80$），重测的平均绝对变化为 6.5 pp（三分类 8.8 pp）。这一量级与微调的平均增益（6.6 pp）相当，说明\textbf{单会话的前后对比很容易把噪声误读为效果}；本文因此始终使用受试者内配对与自助法区间，并把跨会话趋势放在 16 人子集上复核，而不是比较两个独立均值。
+
+\textbf{筛选临界值与时间尺度。}若要让 49 人全队列均值降到 70\%，被排除的 28 人平均只需 62.1\%；降到 75\% 也只需 70.8\%。也就是说，即便对被排除者作相当宽松的假设，全队列仍显著低于发表的 80.6\%。另一方面，ITR 与试次时长成反比，$T$ 从 3 s 变为 2.5 s 或 4 s 只改变绝对数值（二分类 8.67 与 5.42 bit/min），不改变二分类高于三分类的排序。绝对吞吐量依赖 $T$ 的定义，\textbf{方案排序对 $T$ 稳健}。
+
+\subsection{单被试原始 EEG 小规模复现：流程验证}
+
+为补足仅分析汇总数据无法检查训练管线的局限，我们依据论文配套 Finger-BCI-Decoding 实现，对 S01 运动想象二分类进行一次小规模原始 EEG 流程验证。使用 R01 训练/验证、独立 R02 留出测试；按原实现筛选拇指与小指两类，R01 由 20 个试次筛出 10 个（每类 5 个），R02 为 10 个试次。数据以 1 s 窗口切分、128 个采样点步进，模型为 EEGNet。该补充实验是工程复现尝试，目的在于验证数据读取、预处理、训练、保存和独立留出评估能否贯通；它不是主体 21 人分析的组成部分。
+
+本次运行的 R02 窗口准确率为 60.30\%（199/330），试次级按窗口概率均值聚合为 70\%（7/10）；类 1、类 2 召回分别为 80\%（4/5）和 60\%（3/5）。训练在第 81/300 轮早停，最佳验证窗口准确率为 24.24\%（第 50 轮）。训练准确率趋近 100\%，与低验证表现共同提示严重过拟合。并且此前一次运行得到 R02 窗口准确率 58.18\%、试次级准确率 80\%、最佳验证准确率 68.18\%；两次结果差异较大，说明当前训练规模、数据划分与随机性设置不足以提供稳定估计。完整训练和评估日志、逐窗口及逐试次预测、指标 JSON、模型和代码均随交付文件提供。
+
+评估单位应以留出的 10 个试次为主：同一试次产生的 330 个重叠窗口彼此相关，不能按 330 个独立样本计算不确定性。当前结果只说明这条小规模流程可以执行，既不证明模型对新受试者有效，也不支持与论文 21 人结果直接比较。后续应在获得合规原始数据后，按受试者划分训练与测试，扩展受试者和随机种子，报告试次/受试者级置信区间，并检查过拟合与跨会话稳定性。原始 MATLAB EEG 文件体积较大且未包含在本次压缩包中；下载来源、目录要求和复跑命令见随附复现说明。
+
+\section{讨论}
+
+\subsection{目标函数的选择就是系统设计}
+
+把评价指标从准确率换成 ITR，三分类从“60.6\%、明显高于机会水平”变成“信息率比二分类低 24\%”。这不是数字游戏，而是目标函数的重新定义：准确率奖励“类别多”，ITR 奖励“每次决策真正传递的信息”。在 Meadows 的杠杆点排序中，改变目标位于最高层\cite{meadows2008}；本文的经验是，仅此一项改变就足以推翻“增加类别总是进步”的直觉。万维钢用“凡人畏果，菩萨畏因，佛畏系统”概括这一层意思：准确率是果，任务设计、评价口径、校准预算与人群结构是因；只盯住果，就会把系统问题误当成调参问题\cite{wan2022}。
+
+同样的逻辑适用于四指：43.61\% 的准确率看似“接近可用的失败”，其 ITR（2.97 bit/min）却低于二指最优组合（5.28），甚至低于三指（4.05）。工程上正确的做法不是继续堆类别，而是把四指任务拆成“选组 + 选指”两级决策，用时间换可分性。
+
+\subsection{局部最优与整体最优}
+
+论文的微调、通道缩减、平滑各自都在单一指标上有效，但它们的代价落在不同环节：微调消耗校准时间，通道缩减依赖先验选点，平滑引入延迟。局部最优的叠加不等于整体最优——例如，同时采用 21 导、Alpha 带、强平滑与三分类，各单项的准确率保留率分别约为 97\%、100\% 与 100\%，但三分类本身的信息率只有 5.48 bit/min，组合后的端到端信息率可能低于“128 导、宽带、弱平滑、二分类”。系统思维要求把各项手段放进同一个目标函数下评估，而不是分别刷新各自的纪录。
+
+Stanley 与 Lehman 在《为什么伟大不能被计划》中把这种情形称为“目标的神话”：直接朝一个宏大的目标搜索，往往会错过通往该目标的踏脚石；真正有效的探索由新颖性与可学习性驱动，而不是由目标函数直接奖励\cite{stanley2015}。对手指级 BCI 而言，下一步未必是把二分类从 80\% 推到 90\%，而可能是把任务粒度、共享控制与评价方式重新组合——这些组合在单一准确率目标下不可见。本文的二次分析只能评估“已经被踩下的踏脚石”，无法发现尚未出现的踏脚石，这是它的方法论边界，也是第 6 节要说明的局限之一。
+
+本文的表\ref{tab:levers} 给出四类杠杆的代价—收益汇总。可以看到，按“每单位代价换取的准确率”排序，通道与频带缩减的性价比最高（几乎无损），微调次之（需每会话校准），平滑再次（以延迟换稳定），而增加类别在多数受试者上是负收益。
+
+\begin{center}
+\footnotesize
+\captionof{table}{四类工程杠杆的代价—收益（会话 2，运动想象二分类；$\Delta$ 单位 pp）。$^\dagger$ 变化不显著。}
+\label{tab:levers}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}l l l X@{}}
+\toprule
+杠杆 & 配置 & $\Delta$ & 主要代价 / 收益 \\
+\midrule
+微调 & 冻结前四层 & $+6.6$ & 每会话校准；低基线者收益大 \\
+通道 & 128$\rightarrow$21 导 & $-2.0^\dagger$ & 佩戴与硬件成本下降 \\
+频带 & 宽带$\rightarrow$Alpha & $-0.03^\dagger$ & 采样率与算力下降 \\
+平滑 & 指数平滑 & $+0.8^\dagger$ & 标签切换 $-64\%$；延迟增加 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{共适应、延迟与校准预算}
+
+五个会话的数据显示，人的学习可以带来 12\textasciitilde15 pp 的提升，且远大于任何一次离线调参；但学习曲线并不单调，三分类在会话 4 到 5 之间出现回落。这说明共适应是一个带延迟、带波动的闭环，系统设计必须为波动留出裕度：校准频率过高会增加使用负担，过低则追不上漂移。一个实用的折中是“每会话轻量微调（只更新后层）+ 会话内平滑”，本文的数据支持这一组合——微调提供 6.6\textasciitilde10.8 pp 的会话间补偿，平滑提供会话内的输出稳定。从全生命周期看，校准不是一次性事件，而是贯穿部署、维护与退役的持续过程：电极老化、用户状态变化与任务迁移都会重新拉开训练分布与使用分布的距离。
+
+\subsection{可及性与工程伦理}
+
+响应者筛选使 headline 数字建立在 43\% 的入组人群上。对课程项目而言，这一点尤其值得强调：系统思维要求我们说明“系统为谁而设计”。如果目标是实验室演示，筛选是合理的研究设计；如果目标是康复设备，则必须报告覆盖率、为非响应者设计降级路径（实际运动、共享控制、外设辅助），并在注册与采购文件中披露。否则，80\% 的数字会在传播中脱离其人群前提，形成对使用者的误导。用 Carse 的话说，筛选让系统赢下了一场有限游戏，却缩小了无限游戏的参与者集合\cite{carse1986}；工程伦理要求把“谁还能继续玩”写进设计目标，而不只是把“谁赢”写进论文。
+
+\subsection{TRIZ 视角下的创新映射}
+
+本文识别的四组矛盾可用 TRIZ 原理加以组织\cite{altshuller1999}：（1）\textbf{类别数 vs 可分性}——用“分割原理”把多指任务拆为两级决策，或用“改变评价指标”在系统层化解；（2）\textbf{通道数 vs 精度}——用“预先作用原理”，在采集前按感觉运动先验选择导联子集；（3）\textbf{校准时间 vs 个体适配}——用“局部质量原理”，只微调后层，把适配限制在低维参数空间；（4）\textbf{稳定性 vs 延迟}——用“动态性原理”，让平滑强度随任务阶段变化（提示期弱平滑、执行期强平滑）。这些映射说明，本文的量化结果不是孤立的调参记录，而是可复用的设计原则。
+
+\subsection{生命周期：把结论放回时间维}
+
+霍尔三维结构中的时间维提醒我们，前面所有结论都只在某个生命周期阶段成立\cite{hall1962}。把六项决策按阶段重排，可以得到一张更接近工程实践的使用说明。\textbf{需求定义}阶段先写清“不服务谁”：主指标选 ITR 还是任务完成率、目标人群是否包含非响应者，决定了后续全部取舍。\textbf{架构设计}阶段把通道数、频带、任务粒度做成可配置项，并为难例保留 64 导与宽带接口——这正是稳健性检验给出的“默认 + 回退”结构。\textbf{集成实现}阶段把平滑与置信门控当作可靠性机制而非精度手段：它们不提高单点分类率，却把误动作转化为可恢复的等待。\textbf{测试验证}阶段采用受试者内配对、多会话重测与个体分布报告，避免把 6.5 pp 的会话噪声当成 6.6 pp 的微调收益。\textbf{运行维护}阶段把校准视为持续过程：电极老化、阻抗漂移、用户状态变化都会重新拉开训练分布与使用分布的距离，模型版本与误判日志必须可追溯。\textbf{退役更新}阶段则要求数据与模型可迁移，避免把使用者锁死在某一代硬件上。生命周期视角下的“好系统”，不是某一刻指标最高的系统，而是在每个阶段都留有余量、可维护、可退出的系统。
+
+\subsection{设计建议}
+
+综合上述分析，给出一组可执行建议：
+
+\begin{enumerate}
+\item \textbf{验收指标}：以 ITR 或任务完成率为主指标，准确率作为辅助；同时报告逐受试者分布而非仅均值。
+\item \textbf{任务配置}：默认二指（拇指—小指）；仅在个体离线测试显示三分类 ITR 更高时启用第三指，按人配置类别集合。
+\item \textbf{硬件基线}：21\textasciitilde32 导、Alpha 带前端作为便携方案，先离线验证再上线；保留扩展到 64 导的接口以应对难例。
+\item \textbf{校准策略}：每会话冻结前四层微调一次，配合会话内指数平滑；校准预算控制在 10 min 内。
+\item \textbf{分级控制}：高置信输出直接驱动手指，低置信输出降级为“候选提示”或保持原位，把误动作代价转化为可恢复的等待。
+\item \textbf{人群披露}：报告入组、退出、排除与响应者数量，为非响应者提供降级范式。
+\end{enumerate}
+
+\section{局限、边界条件与工程应对}
+
+把局限当成需要遮掩的缺陷，往往导致过度声明；系统工程的做法是把局限转成\textbf{边界条件}与\textbf{证据等级}，让读者知道哪条结论可以直接用、哪条只能在假设下成立。本节先给主张分级，再给“局限—影响—应对—残余风险”矩阵，最后说明外推边界。
+
+\subsection{证据分级与主张边界}
+
+表\ref{tab:evidence} 把本文六条主要结论按证据强度分为三级。\textbf{A 级}指在同一数据上直接复现、并经受试者内配对检验支持的结论；\textbf{A$^{-}$} 指群体层面稳健、但个体层面或子集上仍有保留；\textbf{B 级}指均值成立、却可能由混杂或尾部个体驱动；\textbf{C 级}指依赖情景假设、只能作为敏感性区间的结论。Page 的多模型思维提醒我们，任何单一模型只照亮问题的一面\cite{page2018}；ITR、宏 F1、重测信度与情景分析是四个互补的模型，本文用它们相互校验，而不是让任何一个指标独占“性能”的定义权。
+
+\begin{table*}[t]
+\centering
+\caption{主要结论的证据分级与适用边界}
+\label{tab:evidence}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.4cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+主要结论 & 等级 & 主要依据 & 适用边界 \\
+\midrule
+三分类 ITR 低于二分类 & A & 21 人逐人 ITR，配对差 $-1.74$ bit/min，$p=0.007$ & 本数据集、$T=3$ s、微调模型 \\
+拇指—小指群体最优，但个体不唯一 & A$^{-}$ & 群体相对次优 $+4.60$ pp（$p=0.029$）；个体最优仅 15/21 & 可作群体默认值；个体需实测 \\
+21 导/Alpha 平均近无损 & B & 均值差 $-2.0$/$-0.03$ pp 不显著；6/21 与 4/21 降幅 $>5$ pp & 先验导联子集；上线需复验 \\
+微调提升 6.6\textasciitilde10.8 pp & B & 配对增益显著，但含向均值回归成分 & 会话 2；不作因果解释 \\
+平滑改善稳定性而不损精度 & A$^{-}$ & 16/16 人改善，$p<0.001$ & 16 人平滑子集 \\
+筛选使全队列降至 66.5\%\textasciitilde75.7\% & C & 情景假设；临界值 62.1\% 对应 70\% & 被排除者真实分布未知 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{六类局限与应对}
+
+表\ref{tab:limits} 按“局限—对结论的影响—已采取的应对—残余风险”四列组织。需要说明的是，表中的“应对”并不等于“消除”：二次分析无法获得原始脑电，也无法改变已发表的筛选事实；应对的目标是把不可消除的部分显式化，使它不再以隐含假设的方式进入结论。
+
+\begin{table*}[t]
+\centering
+\caption{局限—影响—应对—残余风险矩阵}
+\label{tab:limits}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+局限 & 对结论的影响 & 已采取的应对 & 残余风险 \\
+\midrule
+原始 EEG 仅单被试小样本 & 主体汇总分析无法重训；S01 试次不足以估计群体泛化 & 主体仍按 21 人公开汇总数据分析；另以 S01 的 R01/R02 验证流程并报告两次运行差异 & 单被试、10 个留出试次；运行波动与过拟合，不能外推 \\
+ITR 假设：等概率、独立、固定 $T$ & 绝对吞吐量不可跨研究比较 & 检验类别均衡；并列宏 F1 与最差召回；说明排序对 $T$ 稳健 & 序列相关无法从汇总数据估计 \\
+49入组／21分析／16五会话 & 均值可能高估总体；跨节样本不重合 & 情景分析与临界值；共同 16 人复核；混合效应模型 & 排除者与退出者分布未知 \\
+单中心、健康受试者、3秒试次、128导 & 不能外推到患者、家庭与长期佩戴 & 明确三条边界；设计建议采用“默认 + 回退” & 信任、疲劳与维护未测量 \\
+以准确率/ITR 为主 & 忽略误动作代价、满意度与依从性 & 引入有限/无限游戏框架；并列覆盖率与校准成本 & 缺少主观量表与纵向数据 \\
+观察性二次分析 & 不能声称微调或通道缩减的因果效应 & 仅用受试者内配对与设计比较，避免因果措辞 & 基线、顺序与练习效应混杂 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{外推边界}
+
+本文结论只在三条边界内可直接使用。\textbf{人群边界}：21 名通过前两次离线筛选的健康受试者，不能代表运动通路受损患者，也不能代表被排除的 28 人；\textbf{任务边界}：3 s 试次、2\textasciitilde3 指、实验室视觉反馈，未覆盖日常抓握、多任务与长时佩戴；\textbf{硬件边界}：128 导实验室系统与按感觉运动先验选出的 21 导子集，未覆盖干电极、无线传输与居家电磁环境。边界之内，本文的排序与代价估计是可操作的；越过边界，它们只能作为待检验的假设。这一表述本身也是系统思维的一部分：\emph{结论的适用范围不是附注，而是结论的组成部分}。
+
+\section{结论}
+
+本文以 Ding 等（2025）的公开数据为对象，从系统思维与系统工程视角重估了手指级非侵入式 BCI 的六项工程决策，并对均值结论做了个体差异、重测信度与临界值的稳健性检验；同时单独运行了 S01 原始 EEG 的 R01 训练与 R02 留出评估，以验证复现流程。主要结论是：第一，准确率与信息传输率会在类别数增加时背离，三分类在 16/21 名受试者上并不划算；第二，手指组合的可分性由皮层表征结构决定，拇指—小指是可靠的群体默认，但只在 15/21 人上为个体最优，配置应按人校准；第三，微调、通道缩减、频带选择与平滑分别以校准时间、硬件成本、信号带宽与延迟为代价，其中通道与频带在均值上性价比最高，却各有约四分之一的使用者出现超过 5 pp 的尾部损失；第四，响应者筛选使 headline 性能建立在约四成入组人群上，即便对被排除者作宽松假设，全队列均值仍低于 75\%。另行完成的 S01 原始 EEG 小规模流程验证在 10 个 R02 试次上得到 70\% 试次级准确率，但验证表现低且两次运行波动明显，故仅作为流程验证与过拟合警示，不作为群体性能证据。这些结论共同支持一个判断：手指级 BCI 的下一步突破更可能来自任务粒度、评价指标与分级控制规则的设计，而非单一分类器精度的继续攀升。
+
+用课程的三本书收束：万维钢说“佛畏系统”，提醒我们把注意力从果（准确率）移向因（任务、评价、校准与人群）\cite{wan2022}；Stanley 与 Lehman 说伟大不能被计划，提醒我们不要把 80\% 到 90\% 的直线当成唯一路径，真正的进步可能藏在尚未被踩下的踏脚石上\cite{stanley2015}；Carse 说无限游戏的目的不是赢，而是让游戏继续\cite{carse1986}。对手指级 BCI 而言，一个值得追求的系统，应当既能在有限游戏中拿出可比的分数，也能让尽可能多的人把这场游戏继续玩下去。
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+
+\bibitem{ding2025} Ding Y, Udompanyawit C, Zhang Y, et al. EEG-based brain-computer interface enables real-time robotic hand control at individual finger level[J]. Nature Communications, 2025, 16: 5401.
+
+\bibitem{wolpaw2002} Wolpaw J R, Birbaumer N, McFarland D J, et al. Brain-computer interfaces for communication and control[J]. Clinical Neurophysiology, 2002, 113(6): 767--791.
+
+\bibitem{wolpaw2000} Wolpaw J R, Birbaumer N, Heetderks W J, et al. Brain-computer interface technology: a review of the first international meeting[J]. IEEE Transactions on Rehabilitation Engineering, 2000, 8(2): 164--173.
+
+\bibitem{ramoser2000} Ramoser H, M\"uller-Gerking J, Pfurtscheller G. Optimal spatial filtering of single trial EEG during imagined hand movement[J]. IEEE Transactions on Rehabilitation Engineering, 2000, 8(4): 441--446.
+
+\bibitem{lawhern2018} Lawhern V J, Solon A J, Waytowich N R, et al. EEGNet: a compact convolutional neural network for EEG-based brain-computer interfaces[J]. Journal of Neural Engineering, 2018, 15(5): 056013.
+
+\bibitem{lotte2018} Lotte F, Bougrain L, Cichocki A, et al. A review of classification algorithms for EEG-based brain-computer interfaces: a 10 year update[J]. Journal of Neural Engineering, 2018, 15(3): 031005.
+
+\bibitem{qian1990} 钱学森, 于景元, 戴汝为. 一个科学新领域——开放的复杂巨系统及其方法论[J]. 自然杂志, 1990, 13(1): 3--10.
+
+\bibitem{meadows2008} Meadows D H. Thinking in Systems: A Primer[M]. White River Junction: Chelsea Green Publishing, 2008.
+
+\bibitem{perdikis2020} Perdikis S, Mill\'an J d R. Brain-machine interfaces: a tale of two learners[J]. IEEE Systems, Man, and Cybernetics Magazine, 2020, 6(3): 12--19.
+
+\bibitem{vidaurre2010} Vidaurre C, Blankertz B. Towards a cure for BCI illiteracy[J]. Brain Topography, 2010, 23(2): 194--198.
+
+\bibitem{altshuller1999} Altshuller G. The Innovation Algorithm: TRIZ, Systematic Innovation and Technical Creativity[M]. Worcester: Technical Innovation Center, 1999.
+
+\bibitem{he2015} He B, Baxter B, Edelman B, et al. Noninvasive brain-computer interfaces based on sensorimotor rhythms[J]. Proceedings of the IEEE, 2015, 103(6): 907--925.
+
+\bibitem{wan2022} 万维钢. 佛畏系统：用系统思维全面提升你的决策力[M]. 北京: 新星出版社, 2022.
+
+\bibitem{stanley2015} Stanley K O, Lehman J. Why Greatness Cannot Be Planned: The Myth of the Objective[M]. Cham: Springer, 2015.
+
+\bibitem{carse1986} Carse J P. Finite and Infinite Games: A Vision of Life as Play and Possibility[M]. New York: Free Press, 1986.
+
+\bibitem{page2018} Page S E. The Model Thinker: What You Need to Know to Make Data Work for You[M]. New York: Basic Books, 2018.
+
+\bibitem{hall1962} Hall A D. A Methodology for Systems Engineering[M]. Princeton: Van Nostrand, 1962.
+
+\bibitem{rittel1973} Rittel H W J, Webber M M. Dilemmas in a general theory of planning[J]. Policy Sciences, 1973, 4(2): 155--169.
+
+\end{thebibliography}
+
+\end{document}
+

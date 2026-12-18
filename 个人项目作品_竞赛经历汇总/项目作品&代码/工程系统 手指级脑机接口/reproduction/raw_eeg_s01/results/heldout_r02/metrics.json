@@ -1,0 +1,29 @@
+{
+  "test_file": "S01_OfflineImagery_R02.mat",
+  "train_file": "S01_OfflineImagery_R01.mat",
+  "subject": 1,
+  "task": "MI",
+  "classes": 2,
+  "n_trials": 10,
+  "n_windows": 330,
+  "window_accuracy": 0.603030303030303,
+  "trial_accuracy_mean_probability": 0.7,
+  "class_accuracy": {
+    "1": 0.8,
+    "2": 0.6
+  },
+  "confusion_matrix": {
+    "1": {
+      "1": 4,
+      "2": 1
+    },
+    "2": {
+      "1": 2,
+      "2": 3
+    }
+  },
+  "sample_rate_hz": 1024.0,
+  "window_seconds": 1,
+  "step_samples": 128,
+  "model_path": "results/models/S01_Sess01_MI_2class_Orig.h5"
+}
